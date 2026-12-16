@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { JsonLd, pageMeta, projectJsonLd } from "@/lib/seo";
 import { ViewTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -25,11 +26,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return {};
-  return {
+  return pageMeta({
+    path: `/projects/${project.slug}`,
     title: project.title,
     description: project.summary,
-    openGraph: { images: [project.image.src] },
-  };
+    image: project.image.src,
+  });
 }
 
 export default async function ProjectPage({
@@ -44,6 +46,7 @@ export default async function ProjectPage({
 
   return (
     <article className="relative pt-28 pb-20 md:pt-36">
+      <JsonLd data={projectJsonLd(project)} />
       <div className="absolute inset-0 -z-10 bg-grid mask-fade" />
       <div className="container-page">
         <Link

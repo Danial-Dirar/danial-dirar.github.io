@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Suspense } from "react";
 import { Reveal } from "@/components/motion/reveal";
 import { BlogFeed, BlogFeedView } from "@/components/blog/blog-feed";
@@ -14,11 +15,12 @@ import {
   splitLeadMedia,
 } from "@/lib/blog";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/blog",
   title: "Blog",
   description:
     "Notes on machine learning, generative AI, and building local AI for business.",
-};
+});
 
 export default function BlogPage() {
   const tags = getAllTags();

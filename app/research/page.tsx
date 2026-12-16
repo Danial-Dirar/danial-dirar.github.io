@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { JsonLd, pageMeta, scholarlyArticleJsonLd } from "@/lib/seo";
 import Image from "next/image";
 import { PaperCard } from "@/components/research/paper-card";
 import { Reveal } from "@/components/motion/reveal";
@@ -8,11 +9,12 @@ import { ConferenceCard } from "@/components/research/conference-card";
 import { research } from "@/lib/data/research";
 import { asset } from "@/lib/asset";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/research",
   title: "Research",
   description:
     "Peer-reviewed research and ongoing work by Md. Danial Dirar — managed aquifer recharge, hydrology, machine learning for groundwater, and metagenomics.",
-};
+});
 
 export default function ResearchPage() {
   const published = research.filter((p) => p.status === "published");
@@ -20,6 +22,7 @@ export default function ResearchPage() {
 
   return (
     <section className="relative pt-28 pb-20 md:pt-36">
+      <JsonLd data={research.map(scholarlyArticleJsonLd)} />
       <div className="absolute inset-0 -z-10 bg-grid mask-fade" />
       <div className="container-page">
         <Reveal>

@@ -9,6 +9,7 @@ import { AuthorCard, SideList } from "@/components/blog/author-card";
 import { formatDate, getAllPosts, getPost } from "@/lib/blog";
 import { site } from "@/lib/site";
 import { asset } from "@/lib/asset";
+import { blogPostingJsonLd, JsonLd, pageMeta } from "@/lib/seo";
 
 export function generateStaticParams() {
   return getAllPosts().map((post) => ({ slug: post.slug }));
@@ -22,11 +23,14 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) return {};
-  return {
+  return pageMeta({
+    path: `/blog/${post.slug}`,
     title: post.title,
     description: post.excerpt,
-    openGraph: post.cover ? { images: [post.cover] } : undefined,
-  };
+    image: post.cover,
+    type: "article",
+    publishedTime: post.date,
+  });
 }
 
 export default async function BlogPostPage({
@@ -40,6 +44,7 @@ export default async function BlogPostPage({
 
   return (
     <article className="relative pt-28 pb-20 md:pt-36">
+      <JsonLd data={blogPostingJsonLd(post)} />
       <div className="absolute inset-0 -z-10 bg-grid mask-fade" />
       <div className="container-page">
         <div className="grid items-start gap-8 lg:grid-cols-[15rem_minmax(0,1fr)] xl:grid-cols-[16rem_minmax(0,46rem)_17rem] xl:justify-between">

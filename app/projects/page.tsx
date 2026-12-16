@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { ProjectGrid } from "@/components/projects/project-grid";
 import { Reveal } from "@/components/motion/reveal";
 import { projects } from "@/lib/data/projects";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/projects",
   title: "Projects",
   description:
     "Machine learning, groundwater research, local AI and software projects by Md. Danial Dirar.",
-};
+});
 
 export default function ProjectsPage() {
   return (

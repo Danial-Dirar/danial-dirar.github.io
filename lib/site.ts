@@ -5,7 +5,7 @@ export const site = {
   role: "ML/AI & Software Engineer",
   tagline: "Machine Learning · Generative AI · Local AI for business",
   description:
-    "Portfolio and blog of Md. Danial Dirar — a computer-science engineer working on machine learning, generative AI, and local AI tailored for businesses.",
+    "Md. Danial Dirar is an ML/AI and software engineer in Dhaka, Bangladesh, building machine learning, generative AI and private local AI for businesses, and researching groundwater in the Barind Tract.",
   url: "https://danial-dirar.github.io",
   email: "danieldirar@protonmail.com",
   /** Same number as on the CV; WhatsApp takes it without the + or spaces. */
@@ -17,6 +17,15 @@ export const site = {
     scholar: "https://scholar.google.com/citations?user=OeiDTrwAAAAJ&hl=en",
     linkedin: "https://www.linkedin.com/in/md-danial-dirar/",
     orcid: "https://orcid.org/0009-0002-4081-4175",
+  },
+  /**
+   * Search-console ownership codes. Paste the `content` value of the meta
+   * tag Google Search Console / Bing Webmaster Tools gives you; empty means
+   * no tag is emitted.
+   */
+  verification: {
+    google: "",
+    bing: "",
   },
 } as const;
 

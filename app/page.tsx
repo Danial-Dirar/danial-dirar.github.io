@@ -13,6 +13,16 @@ import { research } from "@/lib/data/research";
 import { getAllPosts } from "@/lib/blog";
 import { asset } from "@/lib/asset";
 import { cn } from "@/lib/utils";
+import { pageMeta } from "@/lib/seo";
+import { site } from "@/lib/site";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = pageMeta({
+  path: "/",
+  title: `${site.fullName} — ${site.role}`,
+  absoluteTitle: true,
+  description: site.description,
+});
 
 /**
  * The Barind water budget, from Hossain et al. (2026, 2025) in Applied Water

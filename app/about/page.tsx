@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { JsonLd, pageMeta, profilePageJsonLd } from "@/lib/seo";
 import Image from "next/image";
 import { ArrowUpRight, GraduationCap, Mail, MapPin } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -14,11 +15,12 @@ import { asset } from "@/lib/asset";
 import { doiUrl, publications } from "@/lib/data/publications";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/about",
   title: "About",
   description:
-    "About Md. Danial Dirar — ML/AI & software engineer working on machine learning, generative AI, and local AI for business.",
-};
+    "About Md. Danial Dirar — ML/AI & software engineer working on machine learning, generative AI, and local AI for business.", type: "profile",
+});
 
 const skills = [
   "Machine learning & deep learning",
@@ -33,6 +35,7 @@ const skills = [
 export default function AboutPage() {
   return (
     <section className="relative pt-28 pb-20 md:pt-36">
+      <JsonLd data={profilePageJsonLd()} />
       <div className="absolute inset-0 -z-10 bg-grid mask-fade" />
       <div className="container-page">
         <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_260px] md:items-start xl:grid-cols-[minmax(0,1fr)_300px] xl:gap-14">

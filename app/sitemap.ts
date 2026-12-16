@@ -7,14 +7,17 @@ export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const url = (path: string) => `${site.url}${path}`;
+  // Pages built from data change whenever the site is rebuilt.
+  const built = new Date();
   return [
-    { url: url("/"), changeFrequency: "monthly", priority: 1 },
-    { url: url("/projects"), changeFrequency: "monthly", priority: 0.9 },
-    { url: url("/research"), changeFrequency: "monthly", priority: 0.9 },
-    { url: url("/blog"), changeFrequency: "weekly", priority: 0.8 },
-    { url: url("/about"), changeFrequency: "monthly", priority: 0.8 },
+    { url: url("/"), lastModified: built, changeFrequency: "monthly", priority: 1 },
+    { url: url("/about"), lastModified: built, changeFrequency: "monthly", priority: 0.9 },
+    { url: url("/research"), lastModified: built, changeFrequency: "monthly", priority: 0.9 },
+    { url: url("/projects"), lastModified: built, changeFrequency: "monthly", priority: 0.8 },
+    { url: url("/blog"), lastModified: built, changeFrequency: "weekly", priority: 0.8 },
     ...projects.map((p) => ({
       url: url(`/projects/${p.slug}`),
+      lastModified: built,
       changeFrequency: "yearly" as const,
       priority: 0.7,
     })),

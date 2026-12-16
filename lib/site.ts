@@ -24,7 +24,7 @@ export const site = {
    * no tag is emitted.
    */
   verification: {
-    google: "",
+    google: "vEETSPACe9KGiNpAp2dOQf4U73KmqA2C5Xqik0zDnQQ",
     bing: "",
   },
 } as const;
